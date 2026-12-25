@@ -4,21 +4,66 @@ A [Claude Code](https://claude.com/claude-code) skill that runs a job search for
 
 It does not submit applications or create accounts for you. You review the results and apply yourself.
 
-## Install
+## Add the skill to Claude Code
 
-**Windows (PowerShell)**
+You need [Claude Code](https://claude.com/claude-code) and [Git](https://git-scm.com/downloads) installed.
+
+**1. Clone this repo into your Claude skills folder.** Keep the folder name `job-skill`.
+
+Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/Rahul-324/skill.git "$HOME\.claude\skills\job-skill"
 ```
 
-**macOS / Linux**
+macOS / Linux:
 
 ```bash
 git clone https://github.com/Rahul-324/skill.git ~/.claude/skills/job-skill
 ```
 
-Start a new Claude Code session, then run `/job-skill help`.
+**No Git?** On GitHub, choose **Code > Download ZIP**, then copy `SKILL.md` into a new folder at `.claude/skills/job-skill/` in your home directory.
+
+**2. Check the location.** The file must be at:
+
+```
+~/.claude/skills/job-skill/SKILL.md
+```
+
+On Windows, `~` is `C:\Users\<your-username>`.
+
+**3. Start a new Claude Code session** so it picks up the skill.
+
+**4. Confirm it works.** Type `/job-skill help`. You should see the quick reference.
+
+### Add it to one project only
+
+The steps above make the skill available in all your projects. To limit it to one, run this from that project's root folder instead:
+
+```bash
+git clone https://github.com/Rahul-324/skill.git .claude/skills/job-skill
+```
+
+### Update or remove
+
+To update, run this and then start a new session:
+
+```bash
+git -C "$HOME/.claude/skills/job-skill" pull
+```
+
+To remove the skill, delete the `job-skill` folder.
+
+## Use it in Claude Code
+
+1. Open a terminal in the folder where you want your resumes and tracker saved, and run `claude`. In the desktop app, open that folder in the Code tab.
+2. Type `/job-skill search`.
+3. On the first run, share your resume. Give Claude the file path, or type `@` and pick the file.
+4. Answer the questions about roles, locations and experience, then confirm your profile.
+5. Review the job list, open the zip of resumes and cover letters, and apply through the links.
+6. Tell Claude which jobs you applied to, so the tracker stays current. Run `/job-skill status` later to check for replies.
+
+You can also just describe what you want, such as "find me backend jobs in Pune", and Claude can load the skill when it matches.
 
 ## Commands
 
